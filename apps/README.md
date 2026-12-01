@@ -1,46 +1,36 @@
-# Argo config
-This is used to install the ArgoCD gitops tool. 
+# Argo CD Configuration
 
-## Install Argo Application Project
+This repository contains the Argo CD GitOps configuration, managed through Kubernetes manifests.
 
-```bash
-helm repo add argo-official https://argoproj.github.io/argo-helm ; helm repo update argo-official 
-helm pull argo-official/argocd-apps -d ../      # Download the last  tar.gz
-helm repo index ../                         # Update index
-```
-Now, commit and merge. You must do this, else, you won't be able to add this repo as a helm chart repo. Wait a couple of minutes till Github Refresh. 
+## AppProjects
+
+AppProjects are defined as independent Kubernetes manifests under `ApplicationProjects/`.
+
+Deploy or update:
 
 ```bash
-helm repo add platform-gitops https://publicstaticdevnull.github.io/platform-gitops ; helm repo update platform-gitops # Install and update.
-helm search repo platform-gitops # look for argo-official/argocd-apps Chart
-helm install argocd-app-projects platform-gitops/argocd-apps -f ApplicationProjects/values.yaml --create-namespace=true --namespace=argocd
+kubectl apply -f ApplicationProjects/
 ```
 
-## Update Argo Application Project
-Assuming you are on argocd-apps folder
+## Applications
+
+Each Argo CD Application is defined in an independent Kubernetes manifest under `Application/`.
+
+Applications reference their deployment sources directly, without using the `argocd-apps` Helm chart to generate Application resources.
+
+Deploy or update:
+
 ```bash
-helm upgrade argocd-app-projects platform-gitops/argocd-apps -f ApplicationProjects/values.yaml --namespace=argocd                                                               
+kubectl apply -f Application/
 ```
 
+## Workflow
 
-## Install Argo applications
-Install the platform apps applications using helm
+1. Add or modify the corresponding YAML manifests.
+2. Commit and merge changes.
+3. Apply the manifests to the cluster:
 
 ```bash
-helm repo add argo-official https://argoproj.github.io/argo-helm ; helm repo update argo-official 
-helm pull argo-official/argocd-apps -d ../      # Download the last  tar.gz
-helm repo index ../                         # Update index
-```
-Now, commit and merge. You must do this, else, you won't be able to add this repo as a helm chart repo. Wait a couple of minutes till Github Refresh. 
-```bash
-helm repo add platform-gitops https://publicstaticdevnull.github.io/platform-gitops ; helm repo update platform-gitops # Install and update.
-helm search repo platform-gitops # look for platform-gitops/argocd-apps Chart
-helm install argocd-app-apps platform-gitops/argocd-apps -f Application/values.yaml --create-namespace=true --namespace=argocd
-```
-
-## Install / update Application
-Add it to the `values.yaml` file under `Application` folder
-Install it:
-```bash
-helm upgrade argocd-app-apps platform-gitops/argocd-apps -f Application/values.yaml --namespace=argocd                                                               
+kubectl apply -f ApplicationProjects/
+kubectl apply -f Application/
 ```
