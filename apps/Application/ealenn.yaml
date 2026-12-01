@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ealenn
+  namespace: argocd
+spec:
+  project: platform-apps
+  sources:
+    - repoURL: https://publicstaticdevnull.github.io/platform-apps/
+      chart: ealenn
+      targetRevision: "*"
+      helm:
+        releaseName: http-echo
+        valueFiles:
+          - $values/ealenn/values.yaml
+    - repoURL: https://github.com/publicstaticdevnull/platform-apps.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: platform-apps
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

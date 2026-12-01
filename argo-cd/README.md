@@ -13,7 +13,7 @@ Now, commit and merge. You must do this, else, you won't be able to add this rep
 
 ```bash
 helm repo add platform-gitops https://publicstaticdevnull.github.io/platform-gitops
-helm search repo platform-gitops # look for argo-official/argocd-apps Chart
+helm search repo platform-gitops
 helm install argocd platform-gitops/argo-cd -f values.yaml --create-namespace=true --namespace=argocd
 ```
 
@@ -29,7 +29,7 @@ kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.pas
 ## Update Argo CD
 ```bash
 helm repo update platform-gitops
-helm search repo platform-gitops # look for argo-official/argocd-apps Chart
+helm search repo platform-gitops 
 helm upgrade argocd platform-gitops/argo-cd -f values.yaml --namespace=argocd
 ```
 

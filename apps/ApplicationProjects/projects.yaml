@@ -1,0 +1,50 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform-apps
+  namespace: argocd
+spec:
+  description: Enduser applications
+
+  sourceRepos:
+    - https://publicstaticdevnull.github.io/platform-apps/
+    - https://github.com/publicstaticdevnull/platform-apps.git
+  destinations:
+    - namespace: "platform-*"
+      server: https://kubernetes.default.svc
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform-observability
+  namespace: argocd
+spec:
+  description: Monitoring applications
+
+  sourceRepos:
+    - https://publicstaticdevnull.github.io/platform-observability/
+    - https://github.com/publicstaticdevnull/platform-observability.git
+
+  destinations:
+    - namespace: monitoring
+      server: https://kubernetes.default.svc
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
