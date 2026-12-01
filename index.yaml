@@ -10,7 +10,7 @@ entries:
         url: https://argoproj.github.io/argo-helm/pgp_keys.asc
     apiVersion: v2
     appVersion: v3.5.1
-    created: "2026-08-21T11:24:30.726971226-03:00"
+    created: "2026-12-01T15:58:26.633284669-03:00"
     dependencies:
     - condition: redis-ha.enabled
       name: redis-ha
@@ -36,30 +36,4 @@ entries:
     urls:
     - argo-cd-10.4.0.tgz
     version: 10.4.0
-  argocd-apps:
-  - annotations:
-      artifacthub.io/changes: |
-        - kind: added
-          description: Add sourceHydrator field support to Application and ApplicationSet templates
-      artifacthub.io/signKey: |
-        fingerprint: 2B8F22F57260EFA67BE1C5824B11F800CD9D2252
-        url: https://argoproj.github.io/argo-helm/pgp_keys.asc
-    apiVersion: v2
-    created: "2026-08-21T11:24:30.727374362-03:00"
-    description: A Helm chart for managing additional Argo CD Applications and Projects
-    digest: 037b6cb7ad1460302cfc85b9a9dd98d087a2ae7af056081fd065f26377ee60b9
-    home: https://github.com/argoproj/argo-helm
-    icon: https://argo-cd.readthedocs.io/en/stable/assets/logo.png
-    keywords:
-    - argoproj
-    - argocd
-    - gitops
-    maintainers:
-    - name: argoproj
-      url: https://argoproj.github.io/
-    name: argocd-apps
-    type: application
-    urls:
-    - argocd-apps-2.0.5.tgz
-    version: 2.0.5
-generated: "2026-08-21T11:24:30.708234955-03:00"
+generated: "2026-12-01T15:58:26.604520109-03:00"
