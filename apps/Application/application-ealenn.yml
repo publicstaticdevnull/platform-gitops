@@ -3,6 +3,7 @@ sources:
     chart: ealenn
     targetRevision: "*"
     helm:
+      releaseName: http-echo
       valueFiles:
         - $values/ealenn/values.yaml
 
